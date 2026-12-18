@@ -1,0 +1,14 @@
+// Sum of n 32-bit words (n multiple of 4): pointer walking + 4x unrolling.
+// C: uint32_t sum_words(const uint32_t *p, uint32_t n);
+export fn sum_words(reg u32 p, reg u32 n) -> reg u32 {
+    reg u32 acc x y z w end;
+    acc = 0;
+    end = n << 2;
+    end += p;                  // end = p + 4*n
+    while (p < end) {
+        x = [p + 0]; y = [p + 4]; z = [p + 8]; w = [p + 12];
+        acc += x; acc += y; acc += z; acc += w;
+        p += 16;
+    }
+    return acc;
+}

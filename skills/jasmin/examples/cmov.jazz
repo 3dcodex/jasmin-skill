@@ -1,0 +1,16 @@
+// Constant-time conditional copy: if (b) r = a;  (b is 0 or 1, secret)
+// C: void cmov8(uint32_t r[8], const uint32_t a[8], uint32_t b);
+#[ct = "secret * secret * secret -> secret"]
+export fn cmov8(reg ptr u32[8] r, reg ptr u32[8] a, reg u32 b) -> reg ptr u32[8] {
+    reg u32 m x y;
+    inline int i;
+    m = -b;                    // 0x00000000 or 0xffffffff
+    for i = 0 to 8 {
+        x = r[i]; y = a[i];
+        y ^= x;
+        y &= m;
+        x ^= y;
+        r[i] = x;
+    }
+    return r;
+}

@@ -1,0 +1,9 @@
+// DELIBERATELY LEAKY: branches on a secret. jasmin-ct must reject it:
+//   "b has type secret it needs to be public"
+// Compare with cmov.jazz.
+#[ct = "secret * secret * secret -> secret"]
+export fn cmov8(reg ptr u32[8] r, reg ptr u32[8] a, reg u32 b) -> reg ptr u32[8] {
+    reg u32 x; inline int i;
+    if (b == 1) { for i = 0 to 8 { x = a[i]; r[i] = x; } }
+    return r;
+}

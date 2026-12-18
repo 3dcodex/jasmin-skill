@@ -1,0 +1,19 @@
+// 256-bit addition with carry chain; returns the carry-out (0/1).
+// C: uint32_t add256(uint32_t r[8], const uint32_t a[8], const uint32_t b[8]);
+#[ct = "secret * secret * secret -> secret * secret"]
+export fn add256(reg ptr u32[8] r, reg ptr u32[8] a, reg ptr u32[8] b) -> reg ptr u32[8], reg u32 {
+    reg u32 x y c z;
+    reg bool cf _n _z _v;
+    inline int i;
+    x = a[0]; y = b[0];
+    _n, _z, cf, _v, x = #ADDS(x, y);
+    r[0] = x;
+    for i = 1 to 8 {
+        x = a[i]; y = b[i];
+        _n, _z, cf, _v, x = #ADCS(x, y, cf);
+        r[i] = x;
+    }
+    z = 0;
+    c = #ADC(z, z, cf);        // carry out as 0/1
+    return r, c;
+}
